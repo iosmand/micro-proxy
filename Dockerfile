@@ -4,9 +4,10 @@ WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm ci --only=production
+RUN npm ci --only=production && npm cache clean --force
 
-COPY . .
+COPY index.js ./
+RUN rm -f package*.json
 
 EXPOSE 3000
 
